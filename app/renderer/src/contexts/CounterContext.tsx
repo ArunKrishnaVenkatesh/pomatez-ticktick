@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import useStayAwake from "use-stay-awake";
 import { setPlay, setRound, setTimerType } from "store";
-import { useNotification } from "hooks";
+import { useNotification, useTickingSound } from "hooks";
 import { isEqualToOne, padNum } from "utils";
 
 import notificationIcon from "assets/logos/notification-dark.png";
@@ -51,6 +51,18 @@ const CounterProvider: React.FC = ({ children }) => {
   const [shouldFullscreen, setShouldFullscreen] = useState(false);
 
   const [count, setCount] = useState(config.stayFocus * 60);
+
+  // The volume button acts as a master mute for all session audio.
+  const shouldPlayTickingSound =
+    timer.playing &&
+    settings.tickingSoundOn &&
+    settings.notificationSoundOn;
+  useTickingSound(
+    shouldPlayTickingSound,
+    settings.tickingVolume,
+    settings.tickingSpeed
+  );
+
   const [lastCountTime, setLastCountTime] = useState(Date.now());
   const [hasNotified30Seconds, setHasNotified30Seconds] =
     useState(false);

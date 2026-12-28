@@ -9,6 +9,7 @@ type Props = {
   minValue: number;
   maxValue: number;
   value: number;
+  step?: number;
   onChange?:
     | ((event: React.ChangeEvent<HTMLInputElement>) => void)
     | undefined;
@@ -21,6 +22,7 @@ const RangeSlider: React.FC<Props> = ({
   minValue,
   maxValue,
   value,
+  step,
   onChange,
   onMouseUp,
 }) => {
@@ -35,6 +37,7 @@ const RangeSlider: React.FC<Props> = ({
         type="range"
         min={minValue}
         max={maxValue}
+        step={step}
         value={value}
         onChange={onChange}
         onMouseUp={onMouseUp}

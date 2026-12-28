@@ -13,6 +13,7 @@ import {
   setCloseToTray,
   setEnableVoiceAssistance,
   setEnableCompactMode,
+  toggleTickingSound,
   setOpenAtLogin,
   setEnableRPC,
   setFollowSystemTheme,
@@ -21,6 +22,7 @@ import { Toggler, TogglerProps, Collapse, Radio } from "components";
 import { ThemeContext } from "contexts";
 
 import SettingSection from "./SettingSection";
+import TickingSoundOptions from "./TickingSoundOptions";
 import { detectOS } from "utils";
 import { NotificationTypes } from "store/settings/types";
 
@@ -139,6 +141,14 @@ const FeatureSection: React.FC = () => {
       }, [dispatch, settings.enableVoiceAssistance]),
     },
     {
+      id: "ticking-sound",
+      label: t("settings.tickingSound"),
+      checked: settings.tickingSoundOn,
+      onChange: useCallback(() => {
+        dispatch(toggleTickingSound());
+      }, [dispatch]),
+    },
+    {
       id: "open-at-login",
       label: t("settings.openAtLogin"),
       checked: settings.openAtLogin,
@@ -177,15 +187,19 @@ const FeatureSection: React.FC = () => {
           { id, label, checked, onChange, disabled = false, ...rest },
           index
         ) => (
-          <Toggler
-            id={id}
-            key={index}
-            label={label}
-            checked={checked}
-            disabled={disabled}
-            onChange={onChange}
-            {...rest}
-          />
+          <React.Fragment key={index}>
+            <Toggler
+              id={id}
+              label={label}
+              checked={checked}
+              disabled={disabled}
+              onChange={onChange}
+              {...rest}
+            />
+            {id === "ticking-sound" && settings.tickingSoundOn && (
+              <TickingSoundOptions />
+            )}
+          </React.Fragment>
         )
       )}
       <Collapse>

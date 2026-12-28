@@ -59,6 +59,18 @@ const settingsSlice = createSlice({
       state.notificationSoundOn = !state.notificationSoundOn;
     },
 
+    toggleTickingSound(state) {
+      state.tickingSoundOn = !state.tickingSoundOn;
+    },
+
+    setTickingVolume(state, action: SettingsPayload<"tickingVolume">) {
+      state.tickingVolume = Math.min(100, Math.max(0, action.payload));
+    },
+
+    setTickingSpeed(state, action: SettingsPayload<"tickingSpeed">) {
+      state.tickingSpeed = Math.min(2, Math.max(0.5, action.payload));
+    },
+
     setEnableDarkTheme(
       state,
       action: SettingsPayload<"enableDarkTheme">
@@ -178,6 +190,9 @@ export const {
   setLanguage,
   setUseNativeTitlebar,
   toggleNotificationSound,
+  toggleTickingSound,
+  setTickingVolume,
+  setTickingSpeed,
 } = settingsSlice.actions;
 
 export default settingsSlice.reducer;

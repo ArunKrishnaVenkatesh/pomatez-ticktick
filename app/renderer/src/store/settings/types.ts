@@ -12,6 +12,9 @@ export type SettingTypes = {
   enableVoiceAssistance: boolean;
   useNativeTitlebar: boolean;
   notificationSoundOn: boolean;
+  tickingSoundOn: boolean;
+  tickingVolume: number;
+  tickingSpeed: number;
   closeToTray: boolean;
   minimizeToTray: boolean;
   autoStartWorkTime: boolean;

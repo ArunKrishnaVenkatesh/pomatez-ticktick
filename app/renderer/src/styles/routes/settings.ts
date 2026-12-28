@@ -47,6 +47,18 @@ export const StyledSectionHeading = styled.h4`
   text-transform: uppercase;
 `;
 
+export const StyledTickingOptions = styled.div`
+  display: grid;
+  row-gap: 1.2rem;
+
+  padding: 0.8rem 0;
+`;
+
+export const StyledTickingOption = styled.div`
+  display: grid;
+  row-gap: 0.6rem;
+`;
+
 export const StyledStarButton = styled(StyledButtonSecondary)`
   width: auto;
   flex: 1 1 auto;
